@@ -1,7 +1,5 @@
 # Talk to Syllabus
 
-[![CI](https://github.com/ApurvSharma05/TTS-Cloud/actions/workflows/ci.yml/badge.svg)](https://github.com/ApurvSharma05/TTS-Cloud/actions/workflows/ci.yml)
-
 Ask questions about course PDFs and check each answer against page citations. Hybrid search combines embeddings with BM25.
 
 [Setup](#setup) · [Tests](tests/)
