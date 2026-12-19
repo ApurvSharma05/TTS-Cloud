@@ -1,21 +1,21 @@
-# 📚 TTS-Cloud (Talk-to-Syllabus)
+# Talk to Syllabus
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.109%2B-009688.svg)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.30%2B-FF4B4B.svg)](https://streamlit.io/)
-[![Pinecone](https://img.shields.io/badge/Pinecone-Vector_DB-000000.svg)](https://www.pinecone.io/)
-[![Groq Fast Inference](https://img.shields.io/badge/Groq-Fast_LPU-F05A28.svg)](https://groq.com/)
-[![Pytest](https://img.shields.io/badge/Pytest-17_Passing-success.svg)](https://pytest.org/)
-[![Docker Ready](https://img.shields.io/badge/Docker-Multi--Stage-2496ED.svg)](https://www.docker.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/ApurvSharma05/TTS-Cloud/actions/workflows/ci.yml/badge.svg)](https://github.com/ApurvSharma05/TTS-Cloud/actions/workflows/ci.yml)
 
-> **TTS-Cloud (Talk-to-Syllabus)** is a production-grade, domain-specific Retrieval-Augmented Generation (RAG) platform engineered specifically for academic course syllabi, university curricula, and textbook modules. 
-> 
-> Unlike generic "Chat with PDF" wrappers, TTS-Cloud preserves hierarchical curriculum semantics (Units, Modules, Sections, Prerequisites, Marking Schemes), utilizes **Hybrid Dense + Lexical (BM25) Retrieval with Reciprocal Rank Fusion (RRF)**, contextualizes conversational follow-ups, mitigates prompt injection, and enforces strict **source citations with exact page numbers and evidence inspection**.
-> 
-> TTS-Cloud provides dual serving interfaces: an interactive **Streamlit Dashboard** and a high-performance **FastAPI REST API** with Pydantic request/response validation.
+Ask questions about course PDFs and check each answer against page citations. Hybrid search combines embeddings with BM25.
 
----
+[Setup](#setup) · [Tests](tests/)
+
+```mermaid
+flowchart LR
+    A["Question"] --> B["Hybrid search"] --> C["Rank fusion"] --> D["Cited answer"]
+```
+
+**Sample question** · What four conditions must hold for a deadlock?
+
+> Mutual exclusion, hold and wait, no preemption, and circular wait must all hold at once.
+>
+> Source in the [evaluation example](evaluation.py) · OperatingSystems.pdf, Unit 2, page 8
 
 ## 🏗️ System Architecture
 
@@ -147,7 +147,6 @@ TTS-Cloud/
 ├── requirements.txt          # Production dependencies
 ├── render.yaml               # Infrastructure-as-code for Render deployment
 ├── Procfile                  # Procfile for web dynos
-├── .env.example              # Environment variables template
 ├── .github/
 │   └── workflows/
 │       └── ci.yml            # GitHub Actions CI workflow (Pytest + Benchmark gate)
@@ -156,12 +155,11 @@ TTS-Cloud/
 │   ├── test_retriever.py           # Unit tests for BM25, RRF ranking, and in-memory cache
 │   ├── test_rag_engine.py          # Unit tests for guardrails and response modeling
 │   └── test_api.py                 # Integration tests for FastAPI endpoints
-└── PROJECT_REVIEW.md         # Comprehensive senior engineer project evaluation
 ```
 
 ---
 
-## 🚀 Quickstart & Local Setup
+## Setup
 
 ### 1. Prerequisites
 - Python 3.10, 3.11, or 3.12
@@ -183,11 +181,7 @@ pip install -r requirements.txt
 ```
 
 ### 3. Configure Environment Variables
-Copy `.env.example` to `.env` and insert your API keys:
-```bash
-cp .env.example .env
-```
-Edit `.env`:
+Create a local `.env` file with your own credentials.
 ```env
 PINECONE_API_KEY=your_pinecone_api_key
 GROQ_API_KEY=your_groq_api_key
@@ -280,3 +274,5 @@ Detailed Case Results:
 
 ## 📜 License
 MIT License. Created by [Apurv Sharma](https://github.com/ApurvSharma05).
+
+[Engineering review](docs/PROJECT_REVIEW.md)
