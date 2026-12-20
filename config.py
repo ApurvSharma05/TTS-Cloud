@@ -38,13 +38,12 @@ class RAGSettings:
     EMBEDDING_MODEL_NAME: str = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
     
     # Generation Model (Groq)
-    # Default to qwen/qwen3.8-27b or llama-3.1-8b-instant with automated fallback
+    # Default to qwen/qwen3.8-27b with automated fallback
     GROQ_MODEL_NAME: str = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
     GROQ_REFORMULATION_MODEL: str = os.getenv("GROQ_REFORMULATION_MODEL", "qwen/qwen3.8-27b")
     FALLBACK_MODELS: Tuple[str, ...] = (
         "qwen/qwen3.8-27b",
-        "llama-3.1-8b-instant",
-        "llama-3.3-70b-versatile",
+        "openai/gpt-oss-20b",
         "openai/gpt-oss-120b"
     )
     DEFAULT_TEMPERATURE: float = 0.2
